@@ -1,0 +1,169 @@
+/* === Prism Intelligence 十大克制动态视觉系统 === */
+
+/* 2. LightSweep: 卡片顶部镜面流动亮光条（入场与悬停触发，绝不连续闪烁） */
+.prism-light-sweep {
+  position: relative;
+}
+
+.prism-light-sweep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--prism-refract-ice) 25%,
+    #FFFFFF 50%,
+    var(--prism-refract-cyan) 75%,
+    transparent 100%
+  );
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.prism-light-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
+  transform: translateX(0);
+  transition: transform 0.85s var(--prism-ease-out);
+  pointer-events: none;
+}
+
+.prism-light-sweep:hover::after {
+  transform: translateX(340%);
+}
+
+/* 3. GlassReflection: 指针驱动柔和光学反光层 */
+.prism-glass-reflection {
+  position: relative;
+  --rx: 50%;
+  --ry: 15%;
+}
+
+.prism-glass-reflection > .prism-reflection-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--rx) var(--ry),
+    rgba(255, 255, 255, 0.55),
+    rgba(195, 237, 230, 0.14) 40%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.prism-glass-reflection:hover > .prism-reflection-layer {
+  opacity: 1;
+}
+
+/* 5. RevealMotion: 滚动渐进展示（无 JS 时默认 100% 可见，保障 SEO 抓取与无障碍） */
+.prism-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.prism-motion-ready .prism-reveal:not(.is-revealed) {
+  opacity: 0.01;
+  transform: translateY(16px);
+}
+
+html.prism-motion-ready .prism-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.52s var(--prism-ease-out),
+    transform 0.52s var(--prism-ease-out);
+}
+
+/* 6. FloatingBrand: 品牌与客户端卡片悬浮反馈 */
+.prism-floating-brand {
+  transition:
+    transform 0.26s var(--prism-ease-out),
+    box-shadow 0.26s var(--prism-ease-out);
+}
+
+.prism-floating-brand:hover {
+  transform: translateY(-3.5px);
+  box-shadow: var(--prism-shadow-elevated);
+}
+
+/* 7. RankTransition: 榜单筛选交互过渡 */
+.rank-list-move,
+.rank-list-enter-active,
+.rank-list-leave-active {
+  transition:
+    transform 0.32s var(--prism-ease-out),
+    opacity 0.24s ease;
+}
+
+.rank-list-enter-from,
+.rank-list-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 8. PageTransition: 页面路由切换柔和过渡 */
+.prism-page-fade-enter-active {
+  animation: prismPageIn 0.24s var(--prism-ease-out);
+}
+
+@keyframes prismPageIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 10. AmbientLight: 柔和静态/极缓呼吸环境光 */
+.prism-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 移动端与低性能/减少动态效果自动降级 */
+@media (max-width: 768px) {
+  .prism-floating-brand:hover {
+    transform: none;
+  }
+  .prism-glass-reflection > .prism-reflection-layer {
+    display: none;
+  }
+  .prism-ambient-orb {
+    filter: blur(36px);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.prism-motion-ready .prism-reveal:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
