@@ -48,6 +48,21 @@ export default defineConfig({
   lastUpdated: false,
   appearance: false, // 本站采用独立 Prism Intelligence 极光白光学棱镜视觉系统
 
+  markdown: {
+    config(md) {
+      const defaultTableOpen =
+        md.renderer.rules.table_open ||
+        ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+      const defaultTableClose =
+        md.renderer.rules.table_close ||
+        ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+      md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
+        `<div class="prism-table-scroll">${defaultTableOpen(tokens, idx, options, env, self)}`;
+      md.renderer.rules.table_close = (tokens, idx, options, env, self) =>
+        `${defaultTableClose(tokens, idx, options, env, self)}</div>`;
+    }
+  },
+
   sitemap: {
     hostname: SITE_URL,
     transformItems(items) {

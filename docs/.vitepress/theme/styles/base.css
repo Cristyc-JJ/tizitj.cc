@@ -299,51 +299,96 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* 自适应光学数据表格（仅作用于 Markdown 原生表格，不干扰 Vue 交互组件内表格） */
-.prism-prose > table,
-.prism-prose > .prism-breakout > table {
-  display: block;
+/* 自适应光学数据表格（全局命中所有 Markdown 表格，绝不挤压变形或撑爆图标） */
+.prism-prose .prism-table-scroll {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-collapse: separate;
-  border-spacing: 0;
   margin: 24px 0 30px;
   background: var(--prism-surface-crystal);
   border-radius: var(--prism-radius-row);
   box-shadow: var(--prism-shadow-crystal);
-  font-size: 14.5px;
+}
+
+.prism-prose table:not(.matrix-table):not(.ledger-table) {
+  display: table;
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  background: var(--prism-surface-crystal);
+  font-size: 13.5px;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
 
-.prism-prose > table thead th,
-.prism-prose > .prism-breakout > table thead th {
-  background: rgba(228, 235, 244, 0.68);
+.prism-prose .prism-table-scroll table:not(.matrix-table):not(.ledger-table) {
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.prism-prose table:not(.matrix-table):not(.ledger-table) thead th {
+  background: rgba(228, 235, 244, 0.78);
   color: var(--prism-ink-primary);
   font-weight: 700;
   text-align: left;
-  padding: 13px 16px;
+  padding: 12px 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(208, 219, 234, 0.75);
+}
+
+.prism-prose table:not(.matrix-table):not(.ledger-table) tbody td {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(228, 235, 244, 0.85);
+  color: var(--prism-ink-secondary);
+  vertical-align: middle;
+  min-width: 112px;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.prism-prose table:not(.matrix-table):not(.ledger-table) tbody td:first-child {
+  min-width: 186px;
+  color: var(--prism-ink-primary);
+}
+
+.prism-prose table:not(.matrix-table):not(.ledger-table) tbody td code {
+  white-space: nowrap;
+  font-size: 12.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.prism-prose table:not(.matrix-table):not(.ledger-table) tbody td a {
   white-space: nowrap;
 }
 
-.prism-prose > table tbody td,
-.prism-prose > .prism-breakout > table tbody td {
-  padding: 13px 16px;
-  border-top: 1px solid rgba(228, 235, 244, 0.8);
-  color: var(--prism-ink-secondary);
-  vertical-align: top;
+.prism-prose table:not(.matrix-table):not(.ledger-table) tbody td img {
+  display: inline-block;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px;
+  max-width: 28px;
+  object-fit: contain;
+  border-radius: 7px;
+  vertical-align: middle;
+  margin: 0 8px 0 0;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(32, 43, 60, 0.08);
+  padding: 2px;
 }
 
-.prism-prose > table tbody tr:hover td,
-.prism-prose > .prism-breakout > table tbody tr:hover td {
-  background: rgba(247, 249, 252, 0.85);
+.prism-prose table:not(.matrix-table):not(.ledger-table) tbody tr:hover td {
+  background: rgba(247, 249, 252, 0.9);
 }
 
 /* 允许数据比较模块适度突破正文宽度 */
 .prism-breakout {
-  width: min(1140px, 100%);
-  margin: 28px 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 24px 0;
 }
 
 /* VitePress Custom Blocks (::: info / tip / warning) */

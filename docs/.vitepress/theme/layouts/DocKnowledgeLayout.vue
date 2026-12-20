@@ -186,8 +186,8 @@ const clientRecord = computed(() => {
 
 .doc-grid {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr) 216px;
-  gap: 24px;
+  grid-template-columns: 224px minmax(0, 1fr) 196px;
+  gap: 20px;
   align-items: start;
 }
 
