@@ -1,3 +1,5 @@
+import { EDGE_NOVA_DEFAULT_REGISTER_URL } from './edge-nova-links';
+
 export type PlanCycle = 'monthly' | 'annual' | 'oneTime';
 
 export const FIXED_CYCLE_ORDER: PlanCycle[] = ['monthly', 'annual', 'oneTime'];
@@ -60,7 +62,7 @@ const RAW_PLANS: PlanRecord[] = [
     lineType: '全线 IPLC 专线',
     couponCode: null,
     couponNote: '真实月付体验档 ¥15/月，适合首次验证本地宽带体验',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGE_NOVA_DEFAULT_REGISTER_URL,
     isFlagshipHighlight: true,
     verifiedAt: '2026-12-20'
   },
@@ -84,7 +86,7 @@ const RAW_PLANS: PlanRecord[] = [
     lineType: '全线 IPLC 专线',
     couponCode: 'xk808',
     couponNote: '原价 ¥22/月，使用 8 折码 xk808 实付约 ¥17.6/月',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGE_NOVA_DEFAULT_REGISTER_URL,
     verifiedAt: '2026-12-20'
   },
   {
@@ -107,7 +109,7 @@ const RAW_PLANS: PlanRecord[] = [
     lineType: '全线 IPLC 专线',
     couponCode: 'xk808',
     couponNote: '重要说明：年付标价 ¥89/年，叠加 8 折码 xk808 后年付实付约 ¥71.2/年，折合月均约 ¥5.9/月（非真实月付套餐）',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGE_NOVA_DEFAULT_REGISTER_URL,
     isFlagshipHighlight: true,
     verifiedAt: '2026-12-20'
   },
@@ -131,7 +133,7 @@ const RAW_PLANS: PlanRecord[] = [
     lineType: '全线 IPLC 专线',
     couponCode: 'xk808',
     couponNote: '一次性购买不限时流量包（优惠码是否适用一次性包以结算页为准）',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGE_NOVA_DEFAULT_REGISTER_URL,
     verifiedAt: '2026-12-20'
   },
 

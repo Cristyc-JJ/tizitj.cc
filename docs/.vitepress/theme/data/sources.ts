@@ -1,3 +1,5 @@
+import { EDGE_NOVA_DEFAULT_REGISTER_URL } from './edge-nova-links';
+
 export interface SourceVerificationEvent {
   brandId: string;
   brandName: string;
@@ -15,8 +17,8 @@ export const SOURCE_VERIFICATIONS: SourceVerificationEvent[] = [
   {
     brandId: 'edge-nova',
     brandName: '边缘节点',
-    officialOrigin: 'https://cristyc.edgenovaaff.cc',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    officialOrigin: 'https://vip02.edgenovaaff.cc',
+    registerUrl: EDGE_NOVA_DEFAULT_REGISTER_URL,
     httpStatus: 'HTTP 200 OK',
     detectedTitle: 'edgenova 线路检测',
     checkedAt: '2026-12-20',

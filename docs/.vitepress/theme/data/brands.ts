@@ -1,3 +1,5 @@
+import { EDGE_NOVA_DEFAULT_REGISTER_URL } from './edge-nova-links';
+
 export type DataCompleteness = 'high' | 'medium' | 'basic';
 export type EditorialGrade = 'S' | 'A' | 'B' | '未评级';
 
@@ -55,7 +57,7 @@ export const BRANDS: BrandRecord[] = [
     displayOrder: 1,
     name: '边缘节点',
     logo: '/assets/brands/edge-nova.webp',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: EDGE_NOVA_DEFAULT_REGISTER_URL,
     inviteCode: 'WWiIvxL9',
     isFlagshipCommercial: true,
     commercialLabel: '商业重点推荐（唯一主推）',
@@ -73,7 +75,7 @@ export const BRANDS: BrandRecord[] = [
     summary:
       '边缘节点采用全线 IPLC 专线传输架构，公开资料标注全节点统一 1x 流量倍率且不限制同时在线设备数量。计费结构同时覆盖 ¥15/月限时体验月付、¥22/月常规标准月付（120GB/月）、45GB/月年付特惠档（年付原价 ¥89/年，叠加 8 折码 xk808 后实付约 ¥71.2/年，折合月均约 ¥5.9/月）以及 ¥168/200GB 一次性不限时流量包。',
     operationNotes:
-      '官方注册入口（cristyc.edgenovaaff.cc）于 2026-12-20 探测返回 HTTP 200（线路检测与注册面板 SPA）。无公开免登录静态套餐 API，部分限时活动库存需登录结算页实时确认。',
+      '官方注册入口（vip01 / vip02 / vip03.edgenovaaff.cc）为随机分流注册入口（线路检测与注册面板 SPA）。无公开免登录静态套餐 API，部分限时活动库存需登录结算页实时确认。',
     startingMonthlyPriceLabel: '¥15/月（限时体验月付）｜年付用券折算约 ¥5.9/月',
     lowestMonthlyEntryCny: 15,
     hasAnnualPlan: true,

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { getBrandBySlug } from '../../data/brands';
+import { EDGE_NOVA_DEFAULT_REGISTER_URL } from '../../data/edge-nova-links';
 import { CYCLE_LABELS, FIXED_CYCLE_ORDER, PLANS, type PlanCycle } from '../../data/plans';
 
 const props = defineProps<{
@@ -57,7 +58,7 @@ const visiblePlans = computed(() => {
       <div class="spot-actions">
         <a href="/reviews/edge-nova/" class="link-detail">完整报告</a>
         <a
-          href="https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9"
+          :href="EDGE_NOVA_DEFAULT_REGISTER_URL"
           target="_blank"
           rel="sponsored noopener noreferrer"
           class="link-go"

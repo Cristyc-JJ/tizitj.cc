@@ -4,6 +4,7 @@ import { useData, useRoute } from 'vitepress';
 import PortalHome from '../components/PortalHome.vue';
 import PrismFooter from '../components/PrismFooter.vue';
 import PrismHeader from '../components/PrismHeader.vue';
+import { isEdgeNovaRegisterUrl, pickRandomEdgeNovaUrl } from '../data/edge-nova-links';
 import { initRevealObserver } from '../motion/directives';
 import DocKnowledgeLayout from './DocKnowledgeLayout.vue';
 import NotFoundView from './NotFoundView.vue';
@@ -24,8 +25,20 @@ const activeShell = computed(() => {
 
 let cleanupReveal: (() => void) | null = null;
 
+function handleEdgeNovaLinkActivate(event: MouseEvent) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const target = event.target as Element | null;
+  const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+  if (!anchor) return;
+  if (isEdgeNovaRegisterUrl(anchor.getAttribute('href'))) {
+    anchor.setAttribute('href', pickRandomEdgeNovaUrl());
+  }
+}
+
 onMounted(() => {
   cleanupReveal = initRevealObserver();
+  document.addEventListener('click', handleEdgeNovaLinkActivate, true);
+  document.addEventListener('auxclick', handleEdgeNovaLinkActivate, true);
 });
 
 watch(
@@ -40,6 +53,8 @@ watch(
 
 onUnmounted(() => {
   cleanupReveal?.();
+  document.removeEventListener('click', handleEdgeNovaLinkActivate, true);
+  document.removeEventListener('auxclick', handleEdgeNovaLinkActivate, true);
 });
 </script>
 
